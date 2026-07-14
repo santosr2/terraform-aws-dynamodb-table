@@ -21,9 +21,13 @@ resource "aws_dynamodb_table" "this" {
   restore_source_table_arn    = var.restore_source_table_arn
   restore_to_latest_time      = var.restore_to_latest_time
 
-  ttl {
-    enabled        = var.ttl_enabled
-    attribute_name = var.ttl_attribute_name
+  dynamic "ttl" {
+    for_each = var.ttl_enabled ? [1] : []
+
+    content {
+      enabled        = var.ttl_enabled
+      attribute_name = var.ttl_attribute_name
+    }
   }
 
   point_in_time_recovery {
@@ -191,9 +195,13 @@ resource "aws_dynamodb_table" "autoscaled" {
   restore_source_table_arn    = var.restore_source_table_arn
   restore_to_latest_time      = var.restore_to_latest_time
 
-  ttl {
-    enabled        = var.ttl_enabled
-    attribute_name = var.ttl_attribute_name
+  dynamic "ttl" {
+    for_each = var.ttl_enabled ? [1] : []
+
+    content {
+      enabled        = var.ttl_enabled
+      attribute_name = var.ttl_attribute_name
+    }
   }
 
   point_in_time_recovery {
@@ -356,9 +364,13 @@ resource "aws_dynamodb_table" "autoscaled_gsi_ignore" {
   restore_source_table_arn    = var.restore_source_table_arn
   restore_to_latest_time      = var.restore_to_latest_time
 
-  ttl {
-    enabled        = var.ttl_enabled
-    attribute_name = var.ttl_attribute_name
+  dynamic "ttl" {
+    for_each = var.ttl_enabled ? [1] : []
+
+    content {
+      enabled        = var.ttl_enabled
+      attribute_name = var.ttl_attribute_name
+    }
   }
 
   point_in_time_recovery {
